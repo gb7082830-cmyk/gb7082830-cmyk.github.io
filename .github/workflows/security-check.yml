@@ -28,18 +28,49 @@ jobs:
       - name: Static security checks
         run: |
           python3 - <<'PYEOF'
-          import pathlib, re
+          import json, pathlib, re
 
           root = pathlib.Path(".")
           html = (root / "index.html").read_text(encoding="utf-8")
           js = (root / "app.js").read_text(encoding="utf-8")
+          headers_file = (root / "_headers").read_text(encoding="utf-8")
+          vercel_cfg = json.loads((root / "vercel.json").read_text(encoding="utf-8"))
 
+          # HTML meta checks
           assert 'http-equiv="Content-Security-Policy"' in html, "Missing CSP meta tag"
           assert "unsafe-inline" not in html, "Found unsafe-inline in CSP"
           assert "unsafe-eval" not in html, "Found unsafe-eval in CSP"
           assert 'name="referrer"' in html, "Missing referrer meta tag"
+          assert 'http-equiv="Permissions-Policy"' in html, "Missing Permissions-Policy meta tag"
           assert (root / "SECURITY.md").is_file(), "Missing SECURITY.md"
           assert (root / ".well-known" / "security.txt").is_file(), "Missing .well-known/security.txt"
+          assert (root / ".nojekyll").is_file(), "Missing .nojekyll"
+          assert (root / "robots.txt").is_file(), "Missing robots.txt"
+
+          # Edge HTTP header parity checks (_headers & vercel.json)
+          required_headers = (
+              "Strict-Transport-Security",
+              "Content-Security-Policy",
+              "Permissions-Policy",
+              "X-Frame-Options",
+              "X-Content-Type-Options",
+              "Referrer-Policy",
+              "Cross-Origin-Opener-Policy",
+              "Cross-Origin-Resource-Policy",
+              "X-Permitted-Cross-Domain-Policies",
+              "X-DNS-Prefetch-Control",
+          )
+          for h in required_headers:
+              assert f"{h}:" in headers_file, f"Missing {h} in _headers"
+          assert "frame-ancestors 'none'" in headers_file, "Missing frame-ancestors 'none' in _headers"
+          global_hdrs = {
+              item["key"]: item["value"]
+              for item in vercel_cfg["headers"][0]["headers"]
+          }
+          for h in required_headers:
+              assert h in global_hdrs, f"Missing {h} in vercel.json"
+          assert "frame-ancestors 'none'" in global_hdrs["Content-Security-Policy"], "Missing frame-ancestors in vercel.json CSP"
+          assert "unsafe-inline" not in global_hdrs["Content-Security-Policy"], "Found unsafe-inline in vercel.json CSP"
 
           # Ensure no inline scripts or inline event handlers in HTML
           inline_scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", html, flags=re.IGNORECASE)
@@ -50,19 +81,23 @@ jobs:
           for tag in re.findall(r'<a\b[^>]*target="_blank"[^>]*>', html):
               assert 'rel="noopener noreferrer"' in tag, f"Missing noopener noreferrer on: {tag}"
 
-          # Ensure no dangerous JS sinks or inline style attributes
+          # JS security checks
+          assert "enforceTopWindow" in js, "Missing anti-clickjacking guard"
+          assert 'credentials: "omit"' in js, "Missing credentials: omit on fetch"
+          assert 'referrerPolicy: "no-referrer"' in js, "Missing referrerPolicy on fetch"
+          assert "sanitizeHttpsUrl" in js, "Missing URL allowlist sanitizer"
           for bad in ("eval(", "new Function", "document.write(", "outerHTML"):
               assert bad not in js, f"Disallowed JS sink found: {bad}"
           for line in js.splitlines():
               if "innerHTML" in line:
                   assert 'innerHTML = ""' in line, f"Non-empty innerHTML assignment: {line}"
-              assert "setAttribute(\"style\"" not in line, f"Inline style attribute set: {line}"
+              assert 'setAttribute("style"' not in line, f"Inline style attribute set: {line}"
 
           # Secret scan
-          for path in (root / "index.html", root / "app.js", root / "styles.css", root / "README.md"):
+          for path in (root / "index.html", root / "app.js", root / "styles.css", root / "README.md", root / "_headers", root / "vercel.json"):
               text = path.read_text(encoding="utf-8")
               assert "AIzaSy" not in text, f"Potential Google API key in {path}"
               assert "gho_" not in text and "ghp_" not in text, f"Potential GitHub token in {path}"
 
-          print("SECURITY_AUDIT_PASSED")
+          print("ADVANCED_SECURITY_AUDIT_PASSED")
           PYEOF

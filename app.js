@@ -255,9 +255,10 @@
 
     for (const app of state.apps) {
       const img = el("img", {
-        src: app.previewUrl,
+        src: sanitizeHttpsUrl(app.previewUrl, ""),
         alt: `${app.name} preview`,
         loading: "lazy",
+        referrerpolicy: "no-referrer",
       });
       img.addEventListener("error", () => {
         img.classList.add("is-hidden");
@@ -526,12 +527,34 @@
     });
   }
 
+  function enforceTopWindow() {
+    try {
+      if (window.self !== window.top) {
+        document.documentElement.classList.add("is-hidden");
+        return false;
+      }
+    } catch {
+      document.documentElement.classList.add("is-hidden");
+      return false;
+    }
+    return true;
+  }
+
   async function fetchJsonWithTimeout(url, ms = 6000) {
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), ms);
     try {
-      const res = await fetch(url, { signal: ctrl.signal });
+      const res = await fetch(url, {
+        signal: ctrl.signal,
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        mode: "cors",
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = (res.headers.get("content-type") || "").toLowerCase();
+      if (!contentType.includes("application/json")) {
+        throw new Error("Unexpected content-type");
+      }
       return await res.json();
     } finally {
       window.clearTimeout(timer);
@@ -632,6 +655,7 @@
   }
 
   function init() {
+    if (!enforceTopWindow()) return;
     initTheme();
     initMenuAndModal();
     renderStats(FALLBACK_PROFILE);
