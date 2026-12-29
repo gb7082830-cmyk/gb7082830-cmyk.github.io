@@ -128,14 +128,40 @@
     },
   ];
 
-  const LANG_COLORS = {
-    Java: "#f59e0b",
-    TypeScript: "#38bdf8",
-    JavaScript: "#facc15",
-    Kotlin: "#a78bfa",
-    Python: "#34d399",
-    SVG: "#00ff88",
-  };
+  const LANG_CLASSES = Object.freeze({
+    Java: "lang-java",
+    TypeScript: "lang-typescript",
+    JavaScript: "lang-javascript",
+    Kotlin: "lang-kotlin",
+    Python: "lang-python",
+    SVG: "lang-svg",
+  });
+
+  const ALLOWED_GITHUB_HOSTS = new Set([
+    "github.com",
+    "avatars.githubusercontent.com",
+    "raw.githubusercontent.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com",
+  ]);
+
+  const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+  function sanitizeHttpsUrl(rawUrl, fallback = "") {
+    if (typeof rawUrl !== "string" || !rawUrl.trim()) return fallback;
+    try {
+      const parsed = new URL(rawUrl.trim());
+      if (parsed.protocol !== "https:") return fallback;
+      if (!ALLOWED_GITHUB_HOSTS.has(parsed.hostname)) return fallback;
+      return parsed.toString();
+    } catch {
+      return fallback;
+    }
+  }
+
+  function isValidEmail(email) {
+    return typeof email === "string" && email.length <= 254 && EMAIL_RE.test(email.trim());
+  }
 
   const state = {
     repos: [...FALLBACK_REPOS],
@@ -184,8 +210,8 @@
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
+      ta.className = "sr-only";
+      ta.setAttribute("readonly", "");
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
@@ -219,9 +245,8 @@
     $("#stat-apps").textContent = String(state.apps.length);
     $("#stat-downloads").textContent = String(totalDownloads);
     $("#stat-joined").textContent = formatMonthYear(profile.created_at);
-    if (profile.avatar_url) {
-      $("#profile-avatar").src = profile.avatar_url;
-    }
+    const safeAvatar = sanitizeHttpsUrl(profile.avatar_url, FALLBACK_PROFILE.avatar_url);
+    $("#profile-avatar").src = safeAvatar;
   }
 
   function renderApps() {
@@ -235,7 +260,7 @@
         loading: "lazy",
       });
       img.addEventListener("error", () => {
-        img.style.display = "none";
+        img.classList.add("is-hidden");
       });
 
       const actions = [
@@ -387,13 +412,14 @@
     empty.hidden = filtered.length > 0;
 
     for (const repo of filtered) {
-      const langColor = LANG_COLORS[repo.language] || "#94a3b8";
+      const langClass = LANG_CLASSES[repo.language] || "lang-default";
+      const safeRepoUrl = sanitizeHttpsUrl(repo.html_url, `https://github.com/${GITHUB_USER}`);
       const topics = (repo.topics || []).slice(0, 5);
       const card = el("article", { class: "repo-card" }, [
         el("div", { class: "repo-head" }, [
           el("h3", { class: "repo-name" }, [
             el("a", {
-              href: repo.html_url,
+              href: safeRepoUrl,
               target: "_blank",
               rel: "noopener noreferrer",
               text: repo.name,
@@ -418,8 +444,7 @@
         el("div", { class: "repo-foot" }, [
           el("span", {}, [
             el("span", {
-              class: "lang-dot",
-              style: `background:${langColor}`,
+              class: `lang-dot ${langClass}`,
               "aria-hidden": "true",
             }),
             repo.language || "Mixed",
@@ -529,7 +554,7 @@
           .map((r) => ({
             name: r.name,
             description: r.description,
-            html_url: r.html_url,
+            html_url: sanitizeHttpsUrl(r.html_url, `https://github.com/${GITHUB_USER}`),
             language: r.language || (r.name === GITHUB_USER ? "SVG" : null),
             stargazers_count: r.stargazers_count || 0,
             forks_count: r.forks_count || 0,
@@ -550,20 +575,20 @@
         if (result.status !== "fulfilled" || !result.value) return;
         const rel = result.value;
         const app = state.apps[idx];
-        const apkAsset = (rel.assets || []).find((a) => a.name.endsWith(".apk"));
-        const demoAsset = (rel.assets || []).find((a) => a.name.endsWith(".mp4"));
-        const shaAsset = (rel.assets || []).find((a) => /sha256/i.test(a.name));
-        if (rel.tag_name) app.version = rel.tag_name;
-        if (rel.html_url) app.releaseUrl = rel.html_url;
+        const apkAsset = (rel.assets || []).find((a) => typeof a.name === "string" && a.name.endsWith(".apk"));
+        const demoAsset = (rel.assets || []).find((a) => typeof a.name === "string" && a.name.endsWith(".mp4"));
+        const shaAsset = (rel.assets || []).find((a) => typeof a.name === "string" && /sha256/i.test(a.name));
+        if (rel.tag_name) app.version = String(rel.tag_name);
+        if (rel.html_url) app.releaseUrl = sanitizeHttpsUrl(rel.html_url, app.releaseUrl);
         if (rel.published_at) app.releasedAt = rel.published_at;
         if (apkAsset) {
           app.apkName = apkAsset.name;
-          app.apkUrl = apkAsset.browser_download_url;
+          app.apkUrl = sanitizeHttpsUrl(apkAsset.browser_download_url, app.apkUrl);
           app.apkSizeBytes = apkAsset.size;
           app.downloads = apkAsset.download_count || 0;
         }
-        if (demoAsset) app.demoVideoUrl = demoAsset.browser_download_url;
-        if (shaAsset) app.checksumUrl = shaAsset.browser_download_url;
+        if (demoAsset) app.demoVideoUrl = sanitizeHttpsUrl(demoAsset.browser_download_url, app.demoVideoUrl);
+        if (shaAsset) app.checksumUrl = sanitizeHttpsUrl(shaAsset.browser_download_url, app.checksumUrl);
       });
 
       renderStats(profile);
@@ -584,7 +609,7 @@
     const footerLink = $("#footer-email-link");
     const metaText = $("#contact-email-text");
 
-    if (!cleaned) {
+    if (!isValidEmail(cleaned)) {
       emailLink.hidden = true;
       copyBtn.hidden = true;
       footerLink.hidden = true;

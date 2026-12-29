@@ -1,0 +1,5 @@
+Contact: https://github.com/gb7082830-cmyk/gb7082830-cmyk.github.io/security/advisories/new
+Expires: 2027-12-31T23:59:59.000Z
+Canonical: https://gb7082830-cmyk.github.io/.well-known/security.txt
+Policy: https://github.com/gb7082830-cmyk/gb7082830-cmyk.github.io/blob/main/SECURITY.md
+Preferred-Languages: en

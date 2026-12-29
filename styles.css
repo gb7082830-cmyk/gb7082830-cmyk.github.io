@@ -812,6 +812,19 @@ html[data-theme="light"] .btn-primary {
   border-radius: 50%;
   margin-right: 6px;
   vertical-align: middle;
+  background: #94a3b8;
+}
+
+.lang-java { background: #f59e0b; }
+.lang-typescript { background: #38bdf8; }
+.lang-javascript { background: #facc15; }
+.lang-kotlin { background: #a78bfa; }
+.lang-python { background: #34d399; }
+.lang-svg { background: #00ff88; }
+.lang-default { background: #94a3b8; }
+
+.is-hidden {
+  display: none !important;
 }
 
 .empty-state {
