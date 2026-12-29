@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gb7082830-cmyk — Android &amp; AI Apps Showcase &amp; GitHub Portfolio</title>
+  <meta name="description" content="Self-contained Android APKs, embedded Node.js/SQLite runtimes, and local OpenAI-compatible AI gateways by gb7082830-cmyk. Build Local. Run Offline. Ship Native." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">gb7082830-cmyk<span class="brand-dim">@android-lab</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#apps">Apps</a>
+        <a href="#portfolio">Repositories</a>
+        <a href="#stack">Stack</a>
+        <a href="#activity">Activity</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <a class="btn btn-sm btn-outline" href="https://github.com/gb7082830-cmyk" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+        <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <a href="#apps">Apps</a>
+      <a href="#portfolio">Repositories</a>
+      <a href="#stack">Stack</a>
+      <a href="#activity">Activity</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/gb7082830-cmyk" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Available for Freelance • AI &amp; Android Builds</span>
+          </div>
+          <span id="sync-status" class="sync-badge" title="Live GitHub data status">Snapshot ready</span>
+        </div>
+
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="terminal-prompt">
+              <span class="t-green">gb7082830-cmyk</span><span class="t-dim">@</span><span class="t-cyan">android-lab</span><span class="t-dim">:~#</span> <span class="t-light">whoami</span>
+            </p>
+            <h1 class="hero-title">gb7082830-cmyk</h1>
+            <p class="hero-subtitle">
+              &gt; <span id="typed-role">Android &amp; AI Systems Builder • Local LLM Runtimes</span><span class="cursor" aria-hidden="true"></span>
+            </p>
+            <p class="hero-mission">
+              Building self-contained Android APKs, embedded Node.js/SQLite runtimes, and local OpenAI-compatible AI gateways that run natively on-device.
+            </p>
+            <p class="hero-tagline">Build Local. Run Offline. Ship Native.</p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#apps">Explore Apps ↓</a>
+              <a class="btn btn-outline" href="#portfolio">GitHub Portfolio</a>
+              <button class="btn btn-ghost" id="copy-profile-btn" type="button" data-copy="https://github.com/gb7082830-cmyk">
+                Copy Profile URL
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-profile">
+            <div class="avatar-ring">
+              <img
+                id="profile-avatar"
+                src="https://avatars.githubusercontent.com/u/359018482?v=4"
+                alt="gb7082830-cmyk GitHub avatar"
+                width="128"
+                height="128"
+                loading="eager"
+              />
+            </div>
+            <div class="stats-grid" aria-label="GitHub statistics">
+              <div class="stat-box">
+                <span class="stat-value" id="stat-repos">4</span>
+                <span class="stat-label">Public Repos</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="stat-apps">2</span>
+                <span class="stat-label">Shipped APKs</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="stat-downloads">6</span>
+                <span class="stat-label">APK Downloads</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="stat-joined">Nov 2026</span>
+                <span class="stat-label">Joined</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Apps Showcase -->
+    <section id="apps" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Featured Releases</p>
+          <h2>Android Apps Showcase</h2>
+          <p class="section-desc">
+            Self-contained APKs engineered to run powerful developer and AI runtimes directly on Android — no external Termux dependency required.
+          </p>
+        </div>
+      </div>
+
+      <div id="apps-grid" class="apps-grid">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- GitHub Portfolio / Repositories -->
+    <section id="portfolio" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Open Source</p>
+          <h2>GitHub Portfolio</h2>
+          <p class="section-desc">
+            Public repositories synced directly from GitHub with offline snapshot fallback.
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar" role="region" aria-label="Repository filters">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="repo-search" type="search" placeholder="Search repositories, descriptions, topics..." aria-label="Search repositories" />
+        </div>
+
+        <div class="controls-row">
+          <div id="filter-pills" class="filter-pills" role="tablist" aria-label="Filter by category or language">
+            <!-- Populated by app.js -->
+          </div>
+          <label class="sort-wrap">
+            <span class="sr-only">Sort repositories</span>
+            <select id="repo-sort" aria-label="Sort repositories">
+              <option value="updated">Recently Updated</option>
+              <option value="stars">Most Stars</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="repos-grid" class="repos-grid">
+        <!-- Populated by app.js -->
+      </div>
+      <p id="repos-empty" class="empty-state" hidden>No repositories match your current filter.</p>
+    </section>
+
+    <!-- Toolkit & Stack -->
+    <section id="stack" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Engineering Focus</p>
+          <h2>Toolkit &amp; Architecture</h2>
+          <p class="section-desc">
+            Core technologies powering on-device Android applications, native bridges, and local LLM routing.
+          </p>
+        </div>
+      </div>
+
+      <div class="stack-grid">
+        <article class="stack-card">
+          <div class="stack-icon" aria-hidden="true">◈</div>
+          <h3>Native Android</h3>
+          <p>Pure Android Views, <code>aapt2</code> / <code>d8</code> / <code>apksigner</code> pipelines, adaptive screen detection, and JNI binary packaging.</p>
+          <div class="tag-row">
+            <span class="tag">Java</span>
+            <span class="tag">Kotlin</span>
+            <span class="tag">ARM64-v8a</span>
+            <span class="tag">APK</span>
+          </div>
+        </article>
+
+        <article class="stack-card">
+          <div class="stack-icon" aria-hidden="true">⟐</div>
+          <h3>Embedded Runtimes</h3>
+          <p>Self-contained ARM64 Node.js binaries, <code>.dynstr</code>-patched shared libraries, bundled TLS certs, and local SQLite persistence.</p>
+          <div class="tag-row">
+            <span class="tag">Node.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Loopback HTTP</span>
+          </div>
+        </article>
+
+        <article class="stack-card">
+          <div class="stack-icon" aria-hidden="true">⌬</div>
+          <h3>AI &amp; Tooling</h3>
+          <p>Local OpenAI-compatible <code>/v1</code> API gateways, multi-provider failover routing, encrypted key storage, and MCP tooling.</p>
+          <div class="tag-row">
+            <span class="tag">MCP</span>
+            <span class="tag">OpenAI API</span>
+            <span class="tag">REA v7.2.0</span>
+            <span class="tag">FreeLLMAPI</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GitHub Activity Visuals -->
+    <section id="activity" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Contributions</p>
+          <h2>GitHub Activity</h2>
+          <p class="section-desc">
+            Live contribution visuals pulled from the profile repository.
+          </p>
+        </div>
+      </div>
+
+      <div class="activity-grid">
+        <figure class="activity-card">
+          <img
+            src="https://raw.githubusercontent.com/gb7082830-cmyk/gb7082830-cmyk/main/profile-3d-contrib/profile-night-rainbow.svg"
+            alt="gb7082830-cmyk 3D contribution graph"
+            loading="lazy"
+          />
+          <figcaption>3D Contribution Graph</figcaption>
+        </figure>
+        <figure class="activity-card">
+          <img
+            src="https://raw.githubusercontent.com/gb7082830-cmyk/gb7082830-cmyk/main/svg/github-snake-dark.svg"
+            alt="gb7082830-cmyk contribution snake animation"
+            loading="lazy"
+          />
+          <figcaption>Contribution Snake</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Freelance & Contact -->
+    <section id="contact" class="section container">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow">Freelance &amp; Collaboration</p>
+          <h2>Available for Android &amp; AI Projects</h2>
+          <p class="section-desc">
+            Need a self-contained Android APK, embedded Node.js / SQLite runtime, local OpenAI-compatible LLM gateway, or automated GitHub Actions release pipeline? Reach out directly.
+          </p>
+          <ul class="feature-list contact-services">
+            <li>Standalone Native Android APKs</li>
+            <li>Embedded ARM64 Node.js / SQLite</li>
+            <li>Local LLM Routers &amp; MCP Tools</li>
+            <li>CI/CD &amp; Signed APK Releases</li>
+          </ul>
+        </div>
+        <div class="contact-actions">
+          <a id="contact-email-link" class="btn btn-primary" href="#contact" hidden>Email Me</a>
+          <button id="copy-email-btn" class="btn btn-outline" type="button" hidden>Copy Email</button>
+          <a class="btn btn-outline" href="https://github.com/gb7082830-cmyk" target="_blank" rel="noopener noreferrer">
+            GitHub Profile ↗
+          </a>
+          <p id="contact-email-text" class="contact-meta"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="t-green">gb7082830-cmyk</span>
+        <span class="t-dim"> · Build Local. Run Offline. Ship Native.</span>
+      </div>
+      <div class="footer-links">
+        <a id="footer-email-link" href="#contact" hidden>Email</a>
+        <a href="https://github.com/gb7082830-cmyk" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/gb7082830-cmyk?tab=repositories" target="_blank" rel="noopener noreferrer">All Repos</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Demo Video Modal -->
+  <div id="demo-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="demo-modal-title">App Demo</h3>
+        <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <video id="demo-video" controls playsinline preload="metadata"></video>
+        <p id="demo-caption" class="modal-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
